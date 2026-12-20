@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030803">
+<title>FF Store</title>
+<style>
+:root{--bg:#030803;--card:#06110a;--g:#00ff41;--g2:#00b82e;--dim:#5fae73;--line:#0f3d1c;--bad:#ff4d4d}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Courier New',ui-monospace,Menlo,monospace;color:var(--g);line-height:1.5;min-height:100vh;background:var(--bg);
+  background-image:repeating-linear-gradient(0deg,rgba(0,255,65,.035) 0 1px,transparent 1px 3px),radial-gradient(700px 380px at 80% -80px,rgba(0,255,65,.12),transparent 70%)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 80px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;padding:6px 0 14px;text-shadow:0 0 10px rgba(0,255,65,.7)}
+.brand .p{color:var(--dim)}
+.cur{display:inline-block;width:10px;height:18px;background:var(--g);margin-left:4px;animation:bl 1s steps(2) infinite;vertical-align:-3px}
+@keyframes bl{50%{opacity:0}}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--dim);margin-bottom:12px}
+.crumbs button{background:none;border:0;padding:2px 0;color:var(--dim)}
+.crumbs button:last-child{color:var(--g)}
+h1{font-size:24px;font-weight:700;line-height:1.15;margin-bottom:14px;text-shadow:0 0 12px rgba(0,255,65,.55)}
+h1:before{content:'> ';color:var(--dim)}
+.grid{display:grid;gap:14px}
+.tile{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:6px;overflow:hidden;position:relative;transition:box-shadow .15s,border-color .15s}
+.tile:hover,.tile:active{border-color:var(--g);box-shadow:0 0 18px -4px rgba(0,255,65,.6)}
+.ph{aspect-ratio:16/9;background:#020a04;display:grid;place-items:center;color:var(--g);font-size:46px;font-weight:700;overflow:hidden;border-bottom:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) contrast(1.05)}
+.tb{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tb b{font-size:16px}
+.tag{font-weight:700;white-space:nowrap;color:#000;background:var(--g);padding:2px 8px;border-radius:3px;font-size:14px}
+.add{border:1px dashed var(--g2);background:transparent;border-radius:6px;min-height:110px;display:grid;place-items:center;color:var(--g);font-size:44px;font-weight:300}
+.add:hover{background:rgba(0,255,65,.07)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;margin-bottom:16px}
+.plan{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--line);background:#020a04;border-radius:4px;padding:13px 14px;font-weight:700}
+.plan.on{border-color:var(--g);background:rgba(0,255,65,.1);box-shadow:0 0 14px -4px rgba(0,255,65,.7)}
+.btn{border:1px solid var(--g);border-radius:4px;padding:13px 18px;font-weight:700;color:#000;background:var(--g);width:100%;text-transform:uppercase;letter-spacing:.06em;box-shadow:0 0 18px -4px rgba(0,255,65,.8)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--g);box-shadow:none}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px}
+.f{display:grid;gap:4px}.f label{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.f input[type=text],.f input[type=password],.f input[type=number],.f input:not([type]),.f input[type=url]{border:1px solid var(--line);background:#020a04;border-radius:4px;padding:11px 12px;width:100%;caret-color:var(--g)}
+.f input:focus{outline:none;border-color:var(--g);box-shadow:0 0 10px -2px rgba(0,255,65,.6)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--dim)}
+.chk input{accent-color:var(--g);width:18px;height:18px;margin-top:2px}
+.row{display:grid;grid-template-columns:1fr 100px 40px;gap:8px;align-items:end}
+.x{border:1px solid var(--bad);background:transparent;color:var(--bad);border-radius:4px;height:40px;font-weight:700}
+.tools{position:absolute;top:8px;right:8px}
+.tools span{background:#000;border:1px solid var(--bad);color:var(--bad);border-radius:4px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(3,8,3,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.bar div{max-width:520px;margin:0 auto;display:flex;gap:10px}
+.msg{font-size:13px;text-align:center;color:var(--dim);min-height:1.2em}
+.msg.bad{color:var(--bad)}
+.note{color:var(--dim);font-size:13px}
+.spin{width:24px;height:24px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--g);animation:sp .7s linear infinite;margin:60px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.badge{display:inline-block;background:var(--bad);color:#000;border-radius:3px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:8px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.qrbox{background:#fff;border-radius:6px;padding:14px;display:grid;place-items:center;gap:6px;color:#000}
+.qrbox img{width:min(100%,250px);aspect-ratio:1;object-fit:contain}
+.amount{font-size:34px;font-weight:700;color:#000}
+.timer{font-size:26px;font-weight:700;text-align:center;text-shadow:0 0 10px rgba(0,255,65,.6)}
+.timer.low{color:var(--bad);text-shadow:none}
+.rows{display:grid;gap:8px;border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:13px}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+.rows span{color:var(--dim)}.rows b{word-break:break-all;text-align:right}
+.big{text-align:center;display:grid;gap:8px}
+.big .ic{font-size:54px;line-height:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="p">root@</span><span id="bt">ff-store</span><span class="cur"></span></div>
+  <div id="app"><div class="spin"></div></div>
+</div>
+<div class="bar" id="bar" hidden><div></div></div>
+
+<script>
+/* ============ SETTINGS ============ */
+const API     = "";   // STORE Apps Script Web app URL (Code.gs wala)
+const GW  = "https://script.google.com/macros/s/AKfycbwGwH6Nfd2749zgRH-O1jQH2rlbp9lcEfGs51D_072ZuMsqIHWJwGHHFGT_JgfAYgIO/exec";   // Gateway wale Apps Script ka URL (pehle se bhara hai)
+/* ================================== */
+
+const DEFAULT = {items:[
+  {id:'a', title:'FF ID Unban', img:'', price:'', ask:true, plans:[], children:[
+    {id:'a1', title:'Temporary Ban ID Unban', img:'', price:199, plans:[], children:[]},
+    {id:'a2', title:'Permanent Ban ID Unban', img:'', price:299, plans:[], children:[]}
+  ]},
+  {id:'b', title:'FF Packages', img:'', price:'', plans:[], children:[
+    {id:'b1', title:'Immortal Package', img:'', price:'', plans:[{label:'21 Days',price:299},{label:'51 Days',price:499},{label:'100 Days',price:899}], children:[]},
+    {id:'b2', title:'G18 Package', img:'', price:'', plans:[{label:'21 Days',price:299},{label:'51 Days',price:499},{label:'100 Days',price:899}], children:[]}
+  ]}
+]};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+const uid = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const app = $('#app');
+
+let DATA = null, path = [], admin = false, pass = '', sel = -1, dirty = false, gi = {uid:'', name:''};
+
+/* ---------- helpers ---------- */
+function walk(ids){            // ids se node chain nikalo
+  const chain = []; let list = DATA.items;
+  for(const id of ids){ const n = list.find(x => x.id === id); if(!n) break; chain.push(n); list = n.children; }
+  return chain;
+}
+const cur = () => { const c = walk(path); return c[c.length - 1] || null; };
+const kids = n => n ? n.children : DATA.items;
+const minPrice = n => {
+  if(n.plans && n.plans.length) return Math.min(...n.plans.map(p => Number(p.price)));
+  if(n.children.length){ const v = n.children.map(minPrice).filter(x => isFinite(x)); return v.length ? Math.min(...v) : NaN; }
+  return n.price === '' ? NaN : Number(n.price);
+};
+const pic = n => `<div class="ph">${n.img ? `<img src="${esc(n.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${n.img ? '' : esc((n.title || '?')[0].toUpperCase())}</div>`;
+
+/* ---------- routing (hash) ---------- */
+let payId = null;
+function readHash(){
+  const h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  payId = null;
+  if(h[0] === 'pay'){ payId = h[1] || null; admin = false; path = []; sel = -1; return; }
+  admin = h[0] === 'admin' && !!pass;
+  if(h[0] === 'admin') h.shift();
+  path = h; sel = -1;
+}
+function go(ids){ location.hash = '#/' + (admin ? 'admin/' : '') + ids.join('/'); }
+window.addEventListener('hashchange', () => { if(!DATA) return; readHash(); if(/^#\/?admin/.test(location.hash) && !pass) return loginView(); render(); });
+
+/* ---------- load / save ---------- */
+async function load(){
+  try{
+    if(!API) throw 0;
+    const r = await (await fetch(API)).json();
+    DATA = r.data && Array.isArray(r.data.items) ? r.data : structuredClone(DEFAULT);
+  }catch(e){ DATA = structuredClone(DEFAULT); }
+  readHash();
+  if(/^#\/?admin/.test(location.hash) && !pass) return loginView();
+  render();
+}
+async function saveAll(){
+  const m = $('#msg'); m.className = 'msg'; m.textContent = 'Saving...';
+  try{
+    if(!API) throw new Error('API URL set nahi hai.');
+    const r = await (await fetch(API, {method:'POST', body: JSON.stringify({action:'save', pass, data: DATA})})).json();
+    if(!r.ok) throw new Error(r.error || 'Save failed');
+    dirty = false; m.textContent = 'Saved. User site update ho gayi.';
+  }catch(e){ m.className = 'msg bad'; m.textContent = e.message; }
+}
+
+/* ---------- render ---------- */
+function render(){
+  stopPay();
+  if(payId){ $('#bar').hidden = true; $('#bt').innerHTML = 'ff-store'; return payView(payId); }
+  const chain = walk(path), n = chain[chain.length - 1] || null;
+  if(path.length && chain.length !== path.length){ path = chain.map(x => x.id); }
+  $('#bt').innerHTML = 'ff-store' + (admin ? '<span class="badge">ADMIN</span>' : '');
+  const bar = $('#bar'); bar.hidden = !admin;
+  if(admin) bar.firstElementChild.innerHTML = '<button class="btn ghost" id="b-view">View site</button><button class="btn" id="b-save">Save changes</button>';
+
+  const crumbs = `<div class="crumbs"><button data-go="">Home</button>${chain.map((c, i) => ` › <button data-go="${esc(chain.slice(0, i + 1).map(x => x.id).join('/'))}">${esc(c.title)}</button>`).join('')}</div>`;
+  let h = crumbs;
+  h += `<h1>${esc(n ? n.title : 'Select target')}</h1>`;
+
+  if(admin && n) h += editCard(n);
+
+  const list = kids(n);
+  if(list.length || admin || !n){
+    if(!n || list.length || admin){
+      h += '<div class="grid">' + list.map(c => tile(c)).join('') + (admin ? '<button class="tile add" data-add="1" aria-label="Add new">+</button>' : '') + '</div>';
+    }
+  }
+  if(!admin && n && !list.length) h += buyCard(n);
+  if(admin) h += '<p class="msg" id="msg" style="margin-top:14px"></p>';
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+function tile(c){
+  const p = minPrice(c);
+  const tools = admin ? '<div class="tools"><span data-del="' + esc(c.id) + '">Delete</span></div>' : '';
+  return `<div style="position:relative"><button class="tile" data-open="${esc(c.id)}">${pic(c)}<div class="tb"><b>${esc(c.title)}</b>${isFinite(p) ? `<span class="tag">${c.plans.length || c.children.length ? 'from ' : ''}${inr(p)}</span>` : ''}</div></button>${tools}</div>`;
+}
+
+const needAsk = () => walk(path).some(x => x.ask);
+function buyCard(n){
+  const plans = n.plans || [];
+  const hasPrice = n.price !== '' && Number(n.price) > 0;
+  if(!plans.length && !hasPrice) return '<div class="card"><p class="note">Is item ka price abhi set nahi hai.</p></div>';
+  let h = `<div class="card">${n.img ? pic(n) : ''}`;
+  if(needAsk()) h += `<div class="f"><label for="g-uid">In-game UID</label><input id="g-uid" inputmode="numeric" maxlength="14" placeholder="e.g. 1234567890" value="${esc(gi.uid)}"></div>
+    <div class="f"><label for="g-name">In-game name</label><input id="g-name" maxlength="40" placeholder="Free Fire name" value="${esc(gi.name)}"></div>`;
+  if(plans.length){
+    h += plans.map((p, i) => `<button class="plan ${i === sel ? 'on' : ''}" data-plan="${i}"><span>${esc(p.label)}</span><span>${inr(p.price)}</span></button>`).join('');
+    h += `<button class="btn" id="pay" ${sel < 0 ? 'disabled' : ''}>${sel < 0 ? 'Select a plan' : 'Pay ' + inr(plans[sel].price)}</button>`;
+  } else h += `<button class="btn" id="pay">Pay ${inr(n.price)}</button>`;
+  return h + '<p class="msg bad" id="p-err"></p></div>';
+}
+
+function editCard(n){
+  return `<div class="card"><b>Is page ki settings</b>
+    <div class="f"><label>Title</label><input data-f="title" value="${esc(n.title)}"></div>
+    <div class="f"><label>Image URL</label><input data-f="img" value="${esc(n.img)}" placeholder="https://..."></div>
+    <label class="chk"><input type="checkbox" data-f="ask" ${n.ask ? 'checked' : ''}><span>Payment se pehle in-game UID + name puchho (is page ke andar ke sab items me lagega)</span></label>
+    ${n.children.length ? '<p class="note">Is page ke andar items hain, isliye price unme set hoga. Price yahan tab lagta hai jab andar koi item na ho.</p>' : `
+    <div class="f"><label>Single price (₹) — plans na ho to</label><input data-f="price" type="number" inputmode="numeric" value="${esc(n.price)}"></div>
+    <b>Plans (days wise price)</b>
+    ${n.plans.map((p, i) => `<div class="row"><div class="f"><label>Plan name</label><input data-pl="${i}" data-k="label" value="${esc(p.label)}"></div><div class="f"><label>₹</label><input data-pl="${i}" data-k="price" type="number" inputmode="numeric" value="${esc(p.price)}"></div><button class="x" data-rp="${i}" aria-label="Remove plan">×</button></div>`).join('')}
+    <button class="btn ghost sm" data-ap="1" style="justify-self:start">+ Add plan</button>`}
+  </div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-open],[data-go],[data-add],[data-del],[data-plan],[data-ap],[data-rp],#pay,#b-save,#b-view,#l-go');
+  if(!t || !DATA) return;
+  const n = cur();
+  if(t.dataset.go !== undefined) return go(t.dataset.go ? t.dataset.go.split('/') : []);
+  if(t.dataset.open) return go([...path, t.dataset.open]);
+  if(t.dataset.add){
+    const c = {id: uid(), title: 'New item', img: '', price: '', plans: [], children: []};
+    kids(n).push(c); dirty = true; return go([...path, c.id]);
+  }
+  if(t.dataset.del){
+    const l = kids(n), i = l.findIndex(x => x.id === t.dataset.del);
+    if(i > -1 && confirm('"' + l[i].title + '" delete karna hai? Iske andar ka sab bhi jayega.')){ l.splice(i, 1); dirty = true; render(); }
+    return;
+  }
+  if(t.dataset.plan !== undefined){ sel = Number(t.dataset.plan); return render(); }
+  if(t.dataset.ap){ n.plans.push({label: '', price: ''}); dirty = true; return render(); }
+  if(t.dataset.rp !== undefined){ n.plans.splice(Number(t.dataset.rp), 1); dirty = true; return render(); }
+  if(t.id === 'b-save') return saveAll();
+  if(t.id === 'b-view'){ admin = false; location.hash = '#/' + path.join('/'); return; }
+  if(t.id === 'pay') return pay(n);
+});
+
+document.addEventListener('input', e => {
+  const t = e.target; if(!admin || !DATA) return;
+  const n = cur(); if(!n) return;
+  if(t.dataset.f){ n[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.value; dirty = true; }
+  if(t.dataset.pl !== undefined){ n.plans[Number(t.dataset.pl)][t.dataset.k] = t.value; dirty = true; }
+});
+document.addEventListener('input', e => {
+  if(e.target.id === 'g-uid'){ e.target.value = e.target.value.replace(/\D/g, ''); gi.uid = e.target.value; }
+  if(e.target.id === 'g-name') gi.name = e.target.value;
+});
+window.addEventListener('beforeunload', e => { if(admin && dirty){ e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- pay: price server decide karta hai, order id gateway ko jata hai ---------- */
+async function pay(n){
+  const err = m => { const e = $('#p-err'); if(e) e.textContent = m; };
+  const b = $('#pay'); err('');
+  if(n.plans.length && sel < 0) return err('Plan select karo.');
+  if(needAsk()){
+    if(gi.uid.length < 6) return err('Sahi in-game UID daalo.');
+    if(!gi.name.trim()) return err('In-game name daalo.');
+  }
+  if(!API) return err('API URL set nahi hai (index.html ke SETTINGS me).');
+  const old = b.textContent; b.disabled = true; b.textContent = 'Creating order...';
+  try{
+    const r = await (await fetch(API, {method:'POST', body: JSON.stringify({action:'order', path, plan: sel, uid: gi.uid, name: gi.name.trim()})})).json();
+    if(!r.ok) throw new Error(r.error || 'Order fail');
+    location.hash = '#/pay/' + r.id;
+  }catch(e){ err(e.message); b.disabled = false; b.textContent = old; }
+}
+
+
+/* ============ PAYMENT SCREENS (gateway ka same logic, ab site ke andar) ============ */
+let ptick = null, ptoken = 0;
+function stopPay(){ clearInterval(ptick); ptick = null; ptoken++; }
+const gcall = p => Promise.race([fetch(GW + '?' + new URLSearchParams(p)).then(r => r.json()), new Promise((_, rj) => setTimeout(() => rj(new Error('Network slow hai. Dobara try karo.')), 25000))]);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const backStore = () => { location.hash = '#/'; };
+
+async function payView(id){
+  const my = ptoken;
+  app.innerHTML = '<div class="spin"></div>';
+  let d;
+  try{ d = await gcall({action:'info', id}); if(!d.ok) throw new Error(d.error); }
+  catch(e){ return failView('Order not found', e.message || 'Ye payment link sahi nahi hai.'); }
+  if(my !== ptoken) return;
+  if(d.status === 'paid') return doneView(d);
+  if(d.status === 'expired') return failView('Payment expired', '7 minute ka time khatam. Naya order banao.');
+
+  const end = d.expiresAt - (d.now - Date.now());
+  app.innerHTML = `<div class="crumbs"><button id="y-back">&lt; Back to store</button></div>
+  <div class="card"><b>Scan and pay</b>
+    <div class="qrbox"><img src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=8&data=${encodeURIComponent(d.upi)}" alt="UPI QR"><div class="amount">${inr(d.amount)}</div>${d.note ? `<div style="font-size:12px">${esc(d.note)}</div>` : ''}</div>
+    <div class="timer" id="y-time">07:00</div>
+    <p class="note">Kisi bhi UPI app se exactly ${inr(d.amount)} 7 minute ke andar pay karo, phir payment details se 12 digit UTR yahan daalo.</p>
+    <div class="f"><label for="y-utr">UTR / Transaction ID</label><input id="y-utr" inputmode="numeric" maxlength="12" placeholder="12 digit UTR"></div>
+    <p class="msg bad" id="y-err" role="alert"></p>
+    <button class="btn" id="y-go">Verify payment</button>
+  </div>`;
+  $('#y-back').onclick = backStore;
+  const utrIn = $('#y-utr'), btn = $('#y-go'), err = m => { const e = $('#y-err'); if(e) e.textContent = m; };
+  let polling = false;
+  utrIn.oninput = () => utrIn.value = utrIn.value.replace(/\D/g, '');
+  const expire = () => { stopPay(); failView('Payment cancelled', 'Time khatam aur payment match nahi hua. Agar pay kar diya hai to apna UTR leke seller se contact karo.'); };
+  const draw = () => {
+    const left = Math.max(0, end - Date.now()), el = $('#y-time');
+    if(el){ el.textContent = String(Math.floor(left / 60000)).padStart(2, '0') + ':' + String(Math.floor(left % 60000 / 1000)).padStart(2, '0'); el.classList.toggle('low', left < 60000); }
+    if(left <= 0 && !polling) expire();
+  };
+  draw(); ptick = setInterval(draw, 500);
+
+  btn.onclick = async () => {
+    const utr = utrIn.value.replace(/\D/g, '');
+    if(utr.length !== 12) return err('UTR exactly 12 digit ka hona chahiye.');
+    if(polling) return; polling = true;
+    btn.disabled = true; btn.textContent = 'Checking payment...'; utrIn.readOnly = true; err('');
+    const back = m => { polling = false; if(my !== ptoken) return;
+      if(Date.now() < end){ btn.disabled = false; btn.textContent = 'Verify payment'; utrIn.readOnly = false; err(m); } else expire(); };
+    while(my === ptoken && Date.now() < end + 20000){
+      try{
+        const v = await gcall({action:'verify', id, utr});
+        if(v.verified){ stopPay(); return doneView({id, amount:d.amount, note:d.note, utr}); }
+        if(v.reason === 'amount_mismatch') return back('Paid amount order se match nahi karta.');
+        if(v.reason === 'utr_used') return back('Ye UTR pehle hi kisi order me use ho chuka hai.');
+        if(v.reason === 'bad_utr') return back('Galat UTR.');
+        if(v.reason === 'expired') return expire();
+        if(v.reason === 'no_order') return back('Order nahi mila.');
+      }catch(e){ console.error(e); }
+      await sleep(8000);
+    }
+    back('Payment abhi tak nahi mila.');
+  };
+}
+
+function doneView(d){
+  stopPay();
+  app.innerHTML = `<div class="card"><div class="big"><div class="ic">&#10003;</div><b style="font-size:22px">Payment received</b><p class="note">Payment verify ho gaya. Aapki service jald activate hogi, ye page screenshot karke rakh lo.</p></div>
+    <div class="rows"><div><span>Amount</span><b>${inr(d.amount)}</b></div>${d.note ? `<div><span>For</span><b>${esc(d.note)}</b></div>` : ''}${d.utr ? `<div><span>UTR</span><b>${esc(d.utr)}</b></div>` : ''}<div><span>Order ID</span><b>${esc(d.id)}</b></div></div>
+    <button class="btn ghost" id="y-new">Back to store</button></div>`;
+  $('#y-new').onclick = backStore;
+}
+function failView(title, msg){
+  stopPay();
+  app.innerHTML = `<div class="card"><div class="big"><div class="ic" style="color:var(--bad)">&#10007;</div><b style="font-size:22px">${esc(title)}</b><p class="note">${esc(msg)}</p></div>
+    <button class="btn" id="y-new">Back to store</button></div>`;
+  $('#y-new').onclick = backStore;
+}
+
+/* ---------- admin login ---------- */
+function loginView(){
+  $('#bar').hidden = true;
+  app.innerHTML = `<div class="card"><h1 style="margin:0">Admin login</h1>
+    <div class="f"><label for="l-pw">Password</label><input id="l-pw" type="password" autocomplete="current-password"></div>
+    <p class="msg bad" id="l-err"></p><button class="btn" id="l-go">Login</button></div>`;
+  $('#l-pw').addEventListener('keydown', e => { if(e.key === 'Enter') $('#l-go').click(); });
+}
+document.addEventListener('click', async e => {
+  if(e.target.id !== 'l-go') return;
+  const p = $('#l-pw').value, b = e.target, er = $('#l-err');
+  b.disabled = true; er.textContent = '';
+  try{
+    if(!API) throw new Error('API URL set nahi hai.');
+    const r = await (await fetch(API, {method:'POST', body: JSON.stringify({action:'check', pass:p})})).json();
+    if(!r.ok) throw new Error(r.error || 'Wrong password');
+    pass = p; readHash(); admin = true; render();
+  }catch(err){ er.textContent = err.message; b.disabled = false; }
+});
+
+load();
+</script>
+</body>
+</html>
