@@ -6,74 +6,89 @@
 <meta name="theme-color" content="#030803">
 <title>FF Store</title>
 <style>
-:root{--bg:#030803;--card:#06110a;--g:#00ff41;--g2:#00b82e;--dim:#5fae73;--line:#0f3d1c;--bad:#ff4d4d}
+body{--bg:#030803;--card:#06110a;--g:#00ff41;--g2:#00b82e;--dim:#5fae73;--line:#0f3d1c;--bad:#ff4d4d;--on:#000;--txt:#00ff41;--btn:#00ff41;--rad:6px;--font:'Courier New',ui-monospace,monospace;--glow:0 0 12px rgba(0,255,65,.55);--ph:#020a04;--bgi:repeating-linear-gradient(0deg,rgba(0,255,65,.035) 0 1px,transparent 1px 3px),radial-gradient(700px 380px at 80% -80px,rgba(0,255,65,.12),transparent 70%)}
+body[data-theme=neon]{--bg:#0b0414;--card:#160a26;--g:#ff4fa3;--g2:#b44cff;--dim:#a58ec2;--line:#3b1f5e;--on:#fff;--txt:#fff;--btn:linear-gradient(135deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);--rad:22px;--font:system-ui,-apple-system,'Segoe UI',sans-serif;--glow:0 0 20px rgba(214,41,118,.7);--ph:#10051c;--bgi:radial-gradient(600px 400px at 0 0,rgba(214,41,118,.28),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(79,91,213,.3),transparent 70%)}
+body[data-theme=cyber]{--bg:#02060e;--card:#061427;--g:#00d4ff;--g2:#0077cc;--dim:#7aa8c9;--line:#0d3556;--on:#02060e;--txt:#e6f6ff;--btn:linear-gradient(135deg,#00d4ff,#0077cc);--rad:16px;--font:system-ui,sans-serif;--glow:0 0 16px rgba(0,212,255,.6);--ph:#030d1a;--bgi:linear-gradient(rgba(0,212,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.05) 1px,transparent 1px);background-size:40px 40px}
+body[data-theme=gold]{--bg:#0a0805;--card:#16110a;--g:#ffc83d;--g2:#c98a00;--dim:#b09a6d;--line:#3d2f12;--on:#1a1100;--txt:#fff3d6;--btn:linear-gradient(135deg,#ffe27a,#ffb703);--rad:14px;--font:Georgia,'Times New Roman',serif;--glow:0 0 14px rgba(255,200,61,.5);--ph:#0d0a05;--bgi:radial-gradient(700px 360px at 50% -100px,rgba(255,200,61,.16),transparent 70%)}
+body[data-theme=royal]{--bg:#07040f;--card:#120a22;--g:#a78bfa;--g2:#7c3aed;--dim:#9b8fc0;--line:#2e1f57;--on:#fff;--txt:#f1ecff;--btn:linear-gradient(135deg,#8b5cf6,#d946ef);--rad:18px;--font:system-ui,sans-serif;--glow:0 0 16px rgba(167,139,250,.6);--ph:#0c0618;--bgi:radial-gradient(700px 400px at 90% -100px,rgba(217,70,239,.22),transparent 70%)}
+body[data-theme=light]{--bg:#eef1f6;--card:#fff;--g:#e4501f;--g2:#ff7b47;--dim:#5a6a7f;--line:#dae1e9;--bad:#b5302a;--on:#fff;--txt:#0b1e36;--btn:linear-gradient(180deg,#ff7b47,#e4501f);--rad:18px;--font:system-ui,sans-serif;--glow:none;--ph:#dfe6ee;--bgi:none}
 *{box-sizing:border-box;margin:0}
-body{font-family:'Courier New',ui-monospace,Menlo,monospace;color:var(--g);line-height:1.5;min-height:100vh;background:var(--bg);
-  background-image:repeating-linear-gradient(0deg,rgba(0,255,65,.035) 0 1px,transparent 1px 3px),radial-gradient(700px 380px at 80% -80px,rgba(0,255,65,.12),transparent 70%)}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
+body{font-family:var(--font);color:var(--txt);line-height:1.5;min-height:100vh;background-color:var(--bg);background-image:var(--bgi)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--g);outline-offset:2px}
-.wrap{max-width:520px;margin:0 auto;padding:18px 16px 80px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;padding:6px 0 14px;text-shadow:0 0 10px rgba(0,255,65,.7)}
-.brand .p{color:var(--dim)}
-.cur{display:inline-block;width:10px;height:18px;background:var(--g);margin-left:4px;animation:bl 1s steps(2) infinite;vertical-align:-3px}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 90px}
+.brand{display:flex;align-items:center;gap:6px;font-weight:700;font-size:20px;padding:6px 0 14px;text-shadow:var(--glow)}
+body[data-theme=terminal] .brand:before{content:'root@';color:var(--dim)}
+.cur{display:none;width:10px;height:18px;background:var(--g);animation:bl 1s steps(2) infinite}
+body[data-theme=terminal] .cur{display:inline-block}
 @keyframes bl{50%{opacity:0}}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--dim);margin-bottom:12px}
-.crumbs button{background:none;border:0;padding:2px 0;color:var(--dim)}
-.crumbs button:last-child{color:var(--g)}
-h1{font-size:24px;font-weight:700;line-height:1.15;margin-bottom:14px;text-shadow:0 0 12px rgba(0,255,65,.55)}
-h1:before{content:'> ';color:var(--dim)}
+.crumbs button{background:none;border:0;padding:2px 0;color:var(--dim)}.crumbs button:last-child{color:var(--g)}
+h1{font-size:24px;font-weight:700;line-height:1.15;margin-bottom:14px;text-shadow:var(--glow)}
+body[data-theme=terminal] h1:before{content:'> ';color:var(--dim)}
 .grid{display:grid;gap:14px}
-.tile{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:6px;overflow:hidden;position:relative;transition:box-shadow .15s,border-color .15s}
-.tile:hover,.tile:active{border-color:var(--g);box-shadow:0 0 18px -4px rgba(0,255,65,.6)}
-.ph{aspect-ratio:16/9;background:#020a04;display:grid;place-items:center;color:var(--g);font-size:46px;font-weight:700;overflow:hidden;border-bottom:1px solid var(--line)}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) contrast(1.05)}
-.tb{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tb b{font-size:16px}
-.tag{font-weight:700;white-space:nowrap;color:#000;background:var(--g);padding:2px 8px;border-radius:3px;font-size:14px}
-.add{border:1px dashed var(--g2);background:transparent;border-radius:6px;min-height:110px;display:grid;place-items:center;color:var(--g);font-size:44px;font-weight:300}
-.add:hover{background:rgba(0,255,65,.07)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;margin-bottom:16px}
-.plan{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--line);background:#020a04;border-radius:4px;padding:13px 14px;font-weight:700}
-.plan.on{border-color:var(--g);background:rgba(0,255,65,.1);box-shadow:0 0 14px -4px rgba(0,255,65,.7)}
-.btn{border:1px solid var(--g);border-radius:4px;padding:13px 18px;font-weight:700;color:#000;background:var(--g);width:100%;text-transform:uppercase;letter-spacing:.06em;box-shadow:0 0 18px -4px rgba(0,255,65,.8)}
+.tile{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--rad);overflow:hidden;position:relative;transition:box-shadow .15s,border-color .15s;color:var(--txt)}
+.tile:hover,.tile:active{border-color:var(--g);box-shadow:var(--glow)}
+.ph{aspect-ratio:16/9;background:var(--ph);display:grid;place-items:center;color:var(--g);font-size:46px;font-weight:700;overflow:hidden;border-bottom:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tb{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.tb b{font-size:16px}
+.tag{font-weight:700;white-space:nowrap;color:var(--on);background:var(--btn);padding:2px 9px;border-radius:calc(var(--rad)/2);font-size:14px}
+.bdg{position:absolute;top:10px;left:10px;z-index:2;background:var(--btn);color:var(--on);font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;box-shadow:var(--glow)}
+.old{opacity:.65;font-weight:400;margin-right:4px}
+.off{font-style:normal;font-size:11px;font-weight:800;background:var(--bad);color:#fff;padding:1px 6px;border-radius:99px}
+.stk{padding:0 14px 12px;font-size:11px;color:var(--dim);display:grid;gap:4px}
+.stk div{height:5px;border-radius:9px;background:rgba(128,128,128,.2);overflow:hidden}.stk i{display:block;height:100%;background:var(--btn)}
+.add{border:1px dashed var(--g2);background:transparent;min-height:110px;display:grid;place-items:center;color:var(--g);font-size:44px;font-weight:300;border-radius:var(--rad);cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px;display:grid;gap:12px;margin-bottom:16px}
+.vid video{width:100%;display:block;border-radius:calc(var(--rad)/1.5);aspect-ratio:16/9;object-fit:cover;background:#000}
+.dt{white-space:pre-wrap;font-size:14px;line-height:1.65}
+.pv{width:100%;border:1px solid var(--line);border-radius:calc(var(--rad)/1.5);background:#fff;display:block}
+.feat{list-style:none;display:grid;gap:6px;font-size:14px}.feat li:before{content:'✔ ';color:var(--g)}
+.srch{width:100%;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:11px 16px;margin-bottom:12px;caret-color:var(--g)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--dim)}
+.chip.on{background:var(--btn);color:var(--on);border-color:transparent;box-shadow:var(--glow)}
+.plan{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--line);background:var(--ph);border-radius:calc(var(--rad)/1.5);padding:13px 14px;font-weight:700;color:var(--txt)}
+.plan.on{border-color:var(--g);box-shadow:var(--glow)}
+.btn{border:0;border-radius:calc(var(--rad)/1.5);padding:13px 18px;font-weight:800;color:var(--on);background:var(--btn);width:100%;text-transform:uppercase;letter-spacing:.05em;box-shadow:var(--glow)}
 .btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
-.btn.ghost{background:transparent;color:var(--g);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
 .btn.sm{width:auto;padding:8px 12px;font-size:13px}
 .f{display:grid;gap:4px}.f label{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
-.f input[type=text],.f input[type=password],.f input[type=number],.f input:not([type]),.f input[type=url]{border:1px solid var(--line);background:#020a04;border-radius:4px;padding:11px 12px;width:100%;caret-color:var(--g)}
-.f input:focus{outline:none;border-color:var(--g);box-shadow:0 0 10px -2px rgba(0,255,65,.6)}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--dim)}
-.chk input{accent-color:var(--g);width:18px;height:18px;margin-top:2px}
-.row{display:grid;grid-template-columns:1fr 100px 40px;gap:8px;align-items:end}
-.x{border:1px solid var(--bad);background:transparent;color:var(--bad);border-radius:4px;height:40px;font-weight:700}
-.tools{position:absolute;top:8px;right:8px}
-.tools span{background:#000;border:1px solid var(--bad);color:var(--bad);border-radius:4px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(3,8,3,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.f input[type=text],.f input[type=password],.f input[type=number],.f input:not([type]),.f input[type=url],.f textarea{border:1px solid var(--line);background:var(--ph);border-radius:calc(var(--rad)/1.5);padding:11px 12px;width:100%;caret-color:var(--g);color:var(--txt)}
+.f textarea{min-height:90px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--g);box-shadow:var(--glow)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--dim)}.chk input{accent-color:var(--g);width:18px;height:18px;margin-top:2px}
+.row{display:grid;grid-template-columns:1fr 78px 78px 40px;gap:8px;align-items:end}
+.x{border:1px solid var(--bad);background:transparent;color:var(--bad);border-radius:8px;height:40px;font-weight:700}
+.tools{position:absolute;top:8px;right:8px;z-index:3}
+.tools span{background:#000;border:1px solid var(--bad);color:var(--bad);border-radius:6px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line);z-index:20}
 .bar div{max-width:520px;margin:0 auto;display:flex;gap:10px}
-.msg{font-size:13px;text-align:center;color:var(--dim);min-height:1.2em}
-.msg.bad{color:var(--bad)}
+.fl{position:fixed;left:14px;right:14px;bottom:16px;display:flex;justify-content:space-between;pointer-events:none;z-index:10}
+body.adm .fl{bottom:78px}
+.fb{pointer-events:auto;padding:10px 16px;border-radius:99px;color:#fff;font-size:13px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.fb.wa{background:linear-gradient(135deg,#25d366,#128c7e)}.fb.pr{background:var(--btn);color:var(--on);margin-left:auto}
+.msg{font-size:13px;text-align:center;color:var(--dim);min-height:1.2em}.msg.bad{color:var(--bad)}
 .note{color:var(--dim);font-size:13px}
 .spin{width:24px;height:24px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--g);animation:sp .7s linear infinite;margin:60px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
-.badge{display:inline-block;background:var(--bad);color:#000;border-radius:3px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:8px;vertical-align:middle}
+.badge{display:inline-block;background:var(--bad);color:#fff;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:8px;vertical-align:middle}
+.qrbox{background:#fff;border-radius:calc(var(--rad)/1.5);padding:14px;display:grid;place-items:center;gap:6px;color:#000}
+.qrbox img{width:min(100%,250px);aspect-ratio:1;object-fit:contain}.amount{font-size:34px;font-weight:700;color:#000}
+.timer{font-size:26px;font-weight:700;text-align:center;text-shadow:var(--glow)}.timer.low{color:var(--bad);text-shadow:none}
+.rows{display:grid;gap:8px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px}
+.rows div{display:flex;justify-content:space-between;gap:12px}.rows span{color:var(--dim)}.rows b{word-break:break-all;text-align:right}
+.big{text-align:center;display:grid;gap:8px}.big .ic{font-size:54px;line-height:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.qrbox{background:#fff;border-radius:6px;padding:14px;display:grid;place-items:center;gap:6px;color:#000}
-.qrbox img{width:min(100%,250px);aspect-ratio:1;object-fit:contain}
-.amount{font-size:34px;font-weight:700;color:#000}
-.timer{font-size:26px;font-weight:700;text-align:center;text-shadow:0 0 10px rgba(0,255,65,.6)}
-.timer.low{color:var(--bad);text-shadow:none}
-.rows{display:grid;gap:8px;border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:13px}
-.rows div{display:flex;justify-content:space-between;gap:12px}
-.rows span{color:var(--dim)}.rows b{word-break:break-all;text-align:right}
-.big{text-align:center;display:grid;gap:8px}
-.big .ic{font-size:54px;line-height:1}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><span class="p">root@</span><span id="bt">ff-store</span><span class="cur"></span></div>
+  <div class="brand"><span id="bt">FF STORE</span><span class="cur"></span></div>
   <div id="app"><div class="spin"></div></div>
 </div>
+<div class="fl" id="fl"></div>
 <div class="bar" id="bar" hidden><div></div></div>
 
 <script>
@@ -99,7 +114,7 @@ const inr = n => '₹' + Number(n).toLocaleString('en-IN');
 const uid = () => 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const app = $('#app');
 
-let DATA = null, path = [], admin = false, pass = '', sel = -1, dirty = false, gi = {uid:'', name:''};
+let DATA = null, path = [], admin = false, pass = '', sel = -1, dirty = false, gi = {uid:'', name:'', reason:''};
 
 /* ---------- helpers ---------- */
 function walk(ids){            // ids se node chain nikalo
@@ -120,7 +135,7 @@ const pic = n => `<div class="ph">${n.img ? `<img src="${esc(n.img)}" alt="" loa
 let payId = null;
 function readHash(){
   const h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  payId = null;
+  payId = null; qstr = ''; tagSel = '';
   if(h[0] === 'pay'){ payId = h[1] || null; admin = false; path = []; sel = -1; return; }
   admin = h[0] === 'admin' && !!pass;
   if(h[0] === 'admin') h.shift();
@@ -136,6 +151,7 @@ async function load(){
     const r = await (await fetch(API)).json();
     DATA = r.data && Array.isArray(r.data.items) ? r.data : structuredClone(DEFAULT);
   }catch(e){ DATA = structuredClone(DEFAULT); }
+  applyCfg();
   readHash();
   if(/^#\/?admin/.test(location.hash) && !pass) return loginView();
   render();
@@ -151,70 +167,113 @@ async function saveAll(){
 }
 
 /* ---------- render ---------- */
+const THEMES = [['terminal','Terminal Hacker'],['neon','Insta Neon Glow'],['cyber','Cyber Blue'],['gold','Luxe Gold'],['royal','Royal Purple'],['light','Clean Light']];
+const CFG0 = {theme:'terminal', name:'FF STORE', tagline:'Select target', wa:'', proof:'', notice:''};
+const cfg = () => (DATA.cfg = Object.assign({}, CFG0, DATA.cfg || {}));
+const off = (o, p) => Number(o) > Number(p) ? Math.round((o - p) / o * 100) : 0;
+let qstr = '', tagSel = '', lastKey = '';
+function applyCfg(){
+  const c = cfg(); document.body.dataset.theme = c.theme; document.title = c.name;
+  const wa = c.wa ? `<a class="fb wa" target="_blank" rel="noopener" href="https://wa.me/${esc(String(c.wa).replace(/\D/g, ''))}">WhatsApp</a>` : '';
+  const pr = c.proof ? `<a class="fb pr" target="_blank" rel="noopener" href="${esc(c.proof)}">Proof</a>` : '';
+  $('#fl').innerHTML = wa + pr;
+}
+const vid = u => `<div class="vid"><video src="${esc(u)}" autoplay muted loop playsinline controls></video></div>`;
+const dt = n => n.desc ? `<p class="dt">${esc(n.desc)}</p>` : '';
+const pv = n => n.html ? `<iframe class="pv" sandbox="allow-scripts" loading="lazy" srcdoc="${esc(n.html)}" style="height:${Number(n.ph) || 360}px"></iframe>` : '';
+const stockBar = n => (n.stock !== '' && n.stock != null && Number(n.stock) >= 0) ? `<div class="stk"><span>Only ${esc(n.stock)} left</span><div><i style="width:${Math.min(100, Number(n.stock) * 10)}%"></i></div></div>` : '';
+
 function render(){
-  stopPay();
-  if(payId){ $('#bar').hidden = true; $('#bt').innerHTML = 'ff-store'; return payView(payId); }
-  const chain = walk(path), n = chain[chain.length - 1] || null;
+  stopPay(); applyCfg(); document.body.classList.toggle('adm', admin);
+  if(payId){ $('#bar').hidden = true; $('#bt').textContent = cfg().name; return payView(payId); }
+  const chain = walk(path), n = chain[chain.length - 1] || null, c = cfg();
   if(path.length && chain.length !== path.length){ path = chain.map(x => x.id); }
-  $('#bt').innerHTML = 'ff-store' + (admin ? '<span class="badge">ADMIN</span>' : '');
+  $('#bt').innerHTML = esc(c.name) + (admin ? '<span class="badge">ADMIN</span>' : '');
   const bar = $('#bar'); bar.hidden = !admin;
   if(admin) bar.firstElementChild.innerHTML = '<button class="btn ghost" id="b-view">View site</button><button class="btn" id="b-save">Save changes</button>';
-
-  const crumbs = `<div class="crumbs"><button data-go="">Home</button>${chain.map((c, i) => ` › <button data-go="${esc(chain.slice(0, i + 1).map(x => x.id).join('/'))}">${esc(c.title)}</button>`).join('')}</div>`;
-  let h = crumbs;
-  h += `<h1>${esc(n ? n.title : 'Select target')}</h1>`;
-
+  let h = `<div class="crumbs"><button data-go="">Home</button>${chain.map((x, i) => ` › <button data-go="${esc(chain.slice(0, i + 1).map(y => y.id).join('/'))}">${esc(x.title)}</button>`).join('')}</div>`;
+  h += `<h1>${esc(n ? n.title : c.tagline)}</h1>`;
+  if(!n && c.notice) h += `<div class="card note">${esc(c.notice)}</div>`;
+  if(admin && !n) h += siteCard();
   if(admin && n) h += editCard(n);
-
   const list = kids(n);
-  if(list.length || admin || !n){
-    if(!n || list.length || admin){
-      h += '<div class="grid">' + list.map(c => tile(c)).join('') + (admin ? '<button class="tile add" data-add="1" aria-label="Add new">+</button>' : '') + '</div>';
-    }
-  }
   if(!admin && n && !list.length) h += buyCard(n);
+  else {
+    if(n && n.video && list.length) h += vid(n.video);
+    if(n && list.length) h += (dt(n) || pv(n)) ? `<div class="card">${dt(n)}${pv(n)}</div>` : '';
+    const tags = [...new Set(list.map(x => x.tag).filter(Boolean))];
+    if(list.length >= 5 || tags.length > 1) h += `<input class="srch" id="q" placeholder="Search..." value="${esc(qstr)}">` + (tags.length > 1 ? `<div class="chips">${['', ...tags].map(t => `<button class="chip ${t === tagSel ? 'on' : ''}" data-tag="${esc(t)}">${esc(t || 'All')}</button>`).join('')}</div>` : '');
+    h += `<div class="grid" id="gb">${gridHTML(list)}</div>`;
+  }
   if(admin) h += '<p class="msg" id="msg" style="margin-top:14px"></p>';
   app.innerHTML = h;
-  window.scrollTo(0, 0);
+  const key = path.join('/') + '|' + admin; if(key !== lastKey){ window.scrollTo(0, 0); lastKey = key; }
 }
-
+function gridHTML(list){
+  const l = list.filter(c => (!tagSel || c.tag === tagSel) && (!qstr || (c.title + ' ' + (c.tag || '')).toLowerCase().includes(qstr.toLowerCase())));
+  return l.map(tile).join('') + (admin ? '<button class="tile add" data-add="1" aria-label="Add new">+</button>' : '') || '<p class="note">Kuch nahi mila.</p>';
+}
 function tile(c){
-  const p = minPrice(c);
+  const p = minPrice(c), leaf = !c.plans.length && !c.children.length, d = leaf ? off(c.old, p) : 0;
   const tools = admin ? '<div class="tools"><span data-del="' + esc(c.id) + '">Delete</span></div>' : '';
-  return `<div style="position:relative"><button class="tile" data-open="${esc(c.id)}">${pic(c)}<div class="tb"><b>${esc(c.title)}</b>${isFinite(p) ? `<span class="tag">${c.plans.length || c.children.length ? 'from ' : ''}${inr(p)}</span>` : ''}</div></button>${tools}</div>`;
+  return `<div style="position:relative"><button class="tile" data-open="${esc(c.id)}">${c.badge ? `<span class="bdg">${esc(c.badge)}</span>` : ''}${pic(c)}<div class="tb"><b>${esc(c.title)}</b>${isFinite(p) ? `<span class="tag">${leaf ? '' : 'from '}${d ? `<s class="old">${inr(c.old)}</s>` : ''}${inr(p)}${d ? ` <i class="off">${d}%</i>` : ''}</span>` : ''}</div>${stockBar(c)}</button>${tools}</div>`;
 }
-
+const reasonsFor = () => { const c = walk(path).reverse().find(x => (x.reasons || '').trim()); return c ? c.reasons.split(',').map(x => x.trim()).filter(Boolean) : []; };
 const needAsk = () => walk(path).some(x => x.ask);
 function buyCard(n){
-  const plans = n.plans || [];
-  const hasPrice = n.price !== '' && Number(n.price) > 0;
+  const plans = n.plans || [], hasPrice = n.price !== '' && Number(n.price) > 0;
   if(!plans.length && !hasPrice) return '<div class="card"><p class="note">Is item ka price abhi set nahi hai.</p></div>';
-  let h = `<div class="card">${n.img ? pic(n) : ''}`;
-  if(needAsk()) h += `<div class="f"><label for="g-uid">In-game UID</label><input id="g-uid" inputmode="numeric" maxlength="14" placeholder="e.g. 1234567890" value="${esc(gi.uid)}"></div>
+  const rs = reasonsFor(), fe = (n.features || []).filter(x => x.trim());
+  let h = `<div class="card">${n.video ? vid(n.video) : (n.img ? pic(n) : '')}`;
+  if(n.badge) h += `<span class="tag" style="justify-self:start">${esc(n.badge)}</span>`;
+  h += dt(n);
+  if(fe.length) h += `<ul class="feat">${fe.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`;
+  h += pv(n) + stockBar(n);
+  if(needAsk()){
+    h += `<div class="f"><label for="g-uid">In-game UID</label><input id="g-uid" inputmode="numeric" maxlength="14" placeholder="e.g. 1234567890" value="${esc(gi.uid)}"></div>
     <div class="f"><label for="g-name">In-game name</label><input id="g-name" maxlength="40" placeholder="Free Fire name" value="${esc(gi.name)}"></div>`;
+    if(rs.length) h += `<div class="f"><label>Reason</label><div class="chips">${rs.map(r => `<button class="chip ${(gi.reason || rs[0]) === r ? 'on' : ''}" data-rs="${esc(r)}">${esc(r)}</button>`).join('')}</div></div>`;
+  }
   if(plans.length){
-    h += plans.map((p, i) => `<button class="plan ${i === sel ? 'on' : ''}" data-plan="${i}"><span>${esc(p.label)}</span><span>${inr(p.price)}</span></button>`).join('');
+    h += plans.map((p, i) => { const d = off(p.old, p.price); return `<button class="plan ${i === sel ? 'on' : ''}" data-plan="${i}"><span>${esc(p.label)}</span><span>${d ? `<s class="old">${inr(p.old)}</s>` : ''}${inr(p.price)}${d ? ` <i class="off">${d}% OFF</i>` : ''}</span></button>`; }).join('');
     h += `<button class="btn" id="pay" ${sel < 0 ? 'disabled' : ''}>${sel < 0 ? 'Select a plan' : 'Pay ' + inr(plans[sel].price)}</button>`;
-  } else h += `<button class="btn" id="pay">Pay ${inr(n.price)}</button>`;
+  } else {
+    const d = off(n.old, n.price);
+    if(d) h += `<p><s class="old">${inr(n.old)}</s> <i class="off">${d}% OFF</i></p>`;
+    h += `<button class="btn" id="pay">Pay ${inr(n.price)}</button>`;
+  }
   return h + '<p class="msg bad" id="p-err"></p></div>';
 }
 
 function editCard(n){
+  const inp = (k, l, t, ph) => `<div class="f"><label>${l}</label><input data-f="${k}" type="${t || 'text'}" value="${esc(n[k] ?? '')}" placeholder="${esc(ph || '')}"></div>`;
   return `<div class="card"><b>Is page ki settings</b>
-    <div class="f"><label>Title</label><input data-f="title" value="${esc(n.title)}"></div>
-    <div class="f"><label>Image URL</label><input data-f="img" value="${esc(n.img)}" placeholder="https://..."></div>
-    <label class="chk"><input type="checkbox" data-f="ask" ${n.ask ? 'checked' : ''}><span>Payment se pehle in-game UID + name puchho (is page ke andar ke sab items me lagega)</span></label>
-    ${n.children.length ? '<p class="note">Is page ke andar items hain, isliye price unme set hoga. Price yahan tab lagta hai jab andar koi item na ho.</p>' : `
-    <div class="f"><label>Single price (₹) — plans na ho to</label><input data-f="price" type="number" inputmode="numeric" value="${esc(n.price)}"></div>
+    ${inp('title', 'Title')}${inp('img', 'Image URL', 'text', 'https://...')}${inp('video', 'Video URL (optional)', 'text', 'https://...mp4')}
+    ${inp('badge', 'Badge (e.g. BEST DEAL)')}${inp('tag', 'Filter tag (same tag wale items ek tab me)')}
+    <div class="f"><label>Details (is product ki poori jaankari, line-by-line)</label><textarea data-f="desc">${esc(n.desc || '')}</textarea></div>
+    <div class="f"><label>Preview HTML code (yahan HTML paste karo, neeche live preview dikhega)</label><textarea data-f="html" placeholder="<div>...</div>">${esc(n.html || '')}</textarea></div>
+    ${inp('ph', 'Preview height (px, default 360)', 'number')}
+    <iframe id="ap" class="pv" sandbox="allow-scripts" srcdoc="${esc(n.html || '')}" style="height:${Number(n.ph) || 360}px;${n.html ? '' : 'display:none'}"></iframe>
+    <label class="chk"><input type="checkbox" data-f="ask" ${n.ask ? 'checked' : ''}><span>Payment se pehle in-game UID + name puchho (andar ke sab items me)</span></label>
+    ${inp('reasons', 'Reason options (comma se alag, optional)', 'text', 'USE H4CK, OPEN ID TO BAN')}
+    ${n.children.length ? '<p class="note">Is page ke andar items hain, price/plans unme set honge.</p>' : `
+    ${inp('price', 'Single price (₹) — plans na ho to', 'number')}${inp('old', 'Old price (₹) — discount dikhane ke liye', 'number')}${inp('stock', 'Stock left (number, optional)', 'number')}
+    <div class="f"><label>Features (har line ek feature)</label><textarea data-f="features">${esc((n.features || []).join('\n'))}</textarea></div>
     <b>Plans (days wise price)</b>
-    ${n.plans.map((p, i) => `<div class="row"><div class="f"><label>Plan name</label><input data-pl="${i}" data-k="label" value="${esc(p.label)}"></div><div class="f"><label>₹</label><input data-pl="${i}" data-k="price" type="number" inputmode="numeric" value="${esc(p.price)}"></div><button class="x" data-rp="${i}" aria-label="Remove plan">×</button></div>`).join('')}
+    ${n.plans.map((p, i) => `<div class="row"><div class="f"><label>Plan</label><input data-pl="${i}" data-k="label" value="${esc(p.label)}"></div><div class="f"><label>₹</label><input data-pl="${i}" data-k="price" type="number" inputmode="numeric" value="${esc(p.price)}"></div><div class="f"><label>Old ₹</label><input data-pl="${i}" data-k="old" type="number" inputmode="numeric" value="${esc(p.old ?? '')}"></div><button class="x" data-rp="${i}" aria-label="Remove plan">×</button></div>`).join('')}
     <button class="btn ghost sm" data-ap="1" style="justify-self:start">+ Add plan</button>`}
   </div>`;
 }
 
+function siteCard(){
+  const c = cfg();
+  return `<div class="card"><b>Site settings</b><div class="f"><label>Theme (live preview)</label><div class="chips">${THEMES.map(t => `<button class="chip ${c.theme === t[0] ? 'on' : ''}" data-th="${t[0]}">${t[1]}</button>`).join('')}</div></div>
+  ${[['name', 'Site name'], ['tagline', 'Home heading'], ['wa', 'WhatsApp number (country code ke saath)'], ['proof', 'Proof channel URL'], ['notice', 'Notice / announcement']].map(([k, l]) => `<div class="f"><label>${l}</label><input data-c="${k}" value="${esc(c[k])}"></div>`).join('')}</div>`;
+}
+
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-open],[data-go],[data-add],[data-del],[data-plan],[data-ap],[data-rp],#pay,#b-save,#b-view,#l-go');
+  const t = e.target.closest('[data-th],[data-tag],[data-rs],[data-open],[data-go],[data-add],[data-del],[data-plan],[data-ap],[data-rp],#pay,#b-save,#b-view,#l-go');
   if(!t || !DATA) return;
   const n = cur();
   if(t.dataset.go !== undefined) return go(t.dataset.go ? t.dataset.go.split('/') : []);
@@ -231,14 +290,22 @@ document.addEventListener('click', e => {
   if(t.dataset.plan !== undefined){ sel = Number(t.dataset.plan); return render(); }
   if(t.dataset.ap){ n.plans.push({label: '', price: ''}); dirty = true; return render(); }
   if(t.dataset.rp !== undefined){ n.plans.splice(Number(t.dataset.rp), 1); dirty = true; return render(); }
+  if(t.dataset.th){ cfg().theme = t.dataset.th; dirty = true; return render(); }
+  if(t.dataset.tag !== undefined){ tagSel = t.dataset.tag; return render(); }
+  if(t.dataset.rs){ gi.reason = t.dataset.rs; return render(); }
   if(t.id === 'b-save') return saveAll();
   if(t.id === 'b-view'){ admin = false; location.hash = '#/' + path.join('/'); return; }
   if(t.id === 'pay') return pay(n);
 });
 
 document.addEventListener('input', e => {
-  const t = e.target; if(!admin || !DATA) return;
+  const t = e.target;
+  if(t.id === 'q'){ qstr = t.value; const g = $('#gb'); if(g) g.innerHTML = gridHTML(kids(cur())); return; }
+  if(!admin || !DATA) return;
+  if(t.dataset.c){ cfg()[t.dataset.c] = t.value; dirty = true; return; }
   const n = cur(); if(!n) return;
+  if(t.dataset.f === 'html' || t.dataset.f === 'ph'){ n[t.dataset.f] = t.value; const a = $('#ap'); if(a){ a.srcdoc = n.html || ''; a.style.height = (Number(n.ph) || 360) + 'px'; a.style.display = n.html ? 'block' : 'none'; } dirty = true; return; }
+  if(t.dataset.f === 'features'){ n.features = t.value.split('\n'); dirty = true; return; }
   if(t.dataset.f){ n[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.value; dirty = true; }
   if(t.dataset.pl !== undefined){ n.plans[Number(t.dataset.pl)][t.dataset.k] = t.value; dirty = true; }
 });
@@ -260,7 +327,7 @@ async function pay(n){
   if(!API) return err('API URL set nahi hai (index.html ke SETTINGS me).');
   const old = b.textContent; b.disabled = true; b.textContent = 'Creating order...';
   try{
-    const r = await (await fetch(API, {method:'POST', body: JSON.stringify({action:'order', path, plan: sel, uid: gi.uid, name: gi.name.trim()})})).json();
+    const r = await (await fetch(API, {method:'POST', body: JSON.stringify({action:'order', path, plan: sel, uid: gi.uid, name: gi.name.trim(), reason: gi.reason || reasonsFor()[0] || ''})})).json();
     if(!r.ok) throw new Error(r.error || 'Order fail');
     location.hash = '#/pay/' + r.id;
   }catch(e){ err(e.message); b.disabled = false; b.textContent = old; }
