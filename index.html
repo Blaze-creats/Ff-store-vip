@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030803">
-<title>FF Store</title>
+<title>FF Store - Free Fire ID Support & Packages</title>
+<meta name="description" content="Free Fire ID support, unban assistance and packages with secure UPI payment and fast support.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FF Store">
+<meta property="og:title" content="FF Store - Free Fire ID Support & Packages">
+<meta property="og:description" content="Free Fire ID support, unban assistance and packages with secure UPI payment and fast support.">
+<meta property="og:image" content="https://i.ibb.co/sJg8kw37/1000011312.png">
+<meta property="og:url" content="https://ff-store-vip-ca6h.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FF Store - Free Fire ID Support & Packages">
+<meta name="twitter:description" content="Free Fire ID support, unban assistance and packages with secure UPI payment and fast support.">
+<meta name="twitter:image" content="https://i.ibb.co/sJg8kw37/1000011312.png">
 <style>
 body{--bg:#030803;--card:#06110a;--g:#00ff41;--g2:#00b82e;--dim:#5fae73;--line:#0f3d1c;--bad:#ff4d4d;--on:#000;--txt:#00ff41;--btn:#00ff41;--rad:6px;--font:'Courier New',ui-monospace,monospace;--glow:0 0 12px rgba(0,255,65,.55);--ph:#020a04;--bgi:repeating-linear-gradient(0deg,rgba(0,255,65,.035) 0 1px,transparent 1px 3px),radial-gradient(700px 380px at 80% -80px,rgba(0,255,65,.12),transparent 70%)}
 body[data-theme=neon]{--bg:#0b0414;--card:#160a26;--g:#ff4fa3;--g2:#b44cff;--dim:#a58ec2;--line:#3b1f5e;--on:#fff;--txt:#fff;--btn:linear-gradient(135deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);--rad:22px;--font:system-ui,-apple-system,'Segoe UI',sans-serif;--glow:0 0 20px rgba(214,41,118,.7);--ph:#10051c;--bgi:radial-gradient(600px 400px at 0 0,rgba(214,41,118,.28),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(79,91,213,.3),transparent 70%)}
@@ -43,6 +54,10 @@ body[data-theme=terminal] h1:before{content:'> ';color:var(--dim)}
 .vid video{width:100%;display:block;border-radius:calc(var(--rad)/1.5);aspect-ratio:16/9;object-fit:cover;background:#000}
 .dt{white-space:pre-wrap;font-size:14px;line-height:1.65}
 .pv{width:100%;border:1px solid var(--line);border-radius:calc(var(--rad)/1.5);background:#fff;display:block}
+.foot{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:26px;font-size:12px}
+.foot a{color:var(--dim);text-decoration:none}.foot a:hover{color:var(--g)}
+a.btn{display:block;text-align:center;text-decoration:none}
+.bn{width:100%;border-radius:var(--rad);display:block;margin-bottom:14px;border:1px solid var(--line)}
 .feat{list-style:none;display:grid;gap:6px;font-size:14px}.feat li:before{content:'✔ ';color:var(--g)}
 .srch{width:100%;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:11px 16px;margin-bottom:12px;caret-color:var(--g)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -132,10 +147,11 @@ const minPrice = n => {
 const pic = n => `<div class="ph">${n.img ? `<img src="${esc(n.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${n.img ? '' : esc((n.title || '?')[0].toUpperCase())}</div>`;
 
 /* ---------- routing (hash) ---------- */
-let payId = null;
+let payId = null, pageKey = null;
 function readHash(){
   const h = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  payId = null; qstr = ''; tagSel = '';
+  payId = null; pageKey = null; qstr = ''; tagSel = '';
+  if(h[0] === 'page'){ pageKey = h[1] || ''; admin = false; path = []; sel = -1; return; }
   if(h[0] === 'pay'){ payId = h[1] || null; admin = false; path = []; sel = -1; return; }
   admin = h[0] === 'admin' && !!pass;
   if(h[0] === 'admin') h.shift();
@@ -168,7 +184,7 @@ async function saveAll(){
 
 /* ---------- render ---------- */
 const THEMES = [['terminal','Terminal Hacker'],['neon','Insta Neon Glow'],['cyber','Cyber Blue'],['gold','Luxe Gold'],['royal','Royal Purple'],['light','Clean Light']];
-const CFG0 = {theme:'terminal', name:'FF STORE', tagline:'Select target', wa:'', proof:'', notice:''};
+const CFG0 = {theme:'terminal', name:'FF STORE', tagline:'Select target', wa:'', proof:'', notice:'', owner:'', email:'', banner:'', intro:''};
 const cfg = () => (DATA.cfg = Object.assign({}, CFG0, DATA.cfg || {}));
 const off = (o, p) => Number(o) > Number(p) ? Math.round((o - p) / o * 100) : 0;
 let qstr = '', tagSel = '', lastKey = '';
@@ -178,6 +194,108 @@ function applyCfg(){
   const pr = c.proof ? `<a class="fb pr" target="_blank" rel="noopener" href="${esc(c.proof)}">Proof</a>` : '';
   $('#fl').innerHTML = wa + pr;
 }
+const PAGES = [['about','About Us'],['contact','Contact Us'],['privacy','Privacy Policy'],['terms','Terms & Conditions'],['refund','Refund Policy'],['disclaimer','Disclaimer']];
+const LEGAL = {
+about:`{name} is an online support website that helps Free Fire players with account-related assistance, such as ID unban support and information and activation support for game packages.
+
+The website is operated by {owner}. Our goal is simple: clear prices, secure UPI payments and quick, helpful support.
+
+{name} is an independent support service. We are not affiliated with Garena or Free Fire. Please read our Disclaimer page for details.`,
+contact:`Need help with an order, a payment or a refund? Reach us using the details below and include your Order ID and UTR number so we can help faster.
+
+{contact}
+
+We try to reply as soon as possible. During busy hours a reply may take a little longer.`,
+privacy:`This Privacy Policy explains what information {name} collects and how it is used.
+
+Information we collect
+- Order details: the service you selected, in-game UID, in-game name and the reason you choose for the request.
+- Payment details: order ID, amount and the UTR (transaction reference) you enter to verify your payment. We never ask for or store your bank account number, card details, UPI PIN or passwords.
+- Technical data your browser normally sends, such as device and browser type.
+
+How we use it
+- To process your order, verify your payment and deliver the service.
+- To contact you about your order and to give support.
+- To prevent fraud and misuse of the website.
+
+Sharing
+We do not sell your personal information. Order data is stored with the tools that run this website (such as Google Sheets / Apps Script and our hosting provider) and is only used to operate the service. We may share information if required by law.
+
+Retention and your choices
+We keep order records for as long as needed for support, accounting and dispute handling. You can ask us to correct or delete your information by contacting us.
+
+Contact
+{contact}`,
+terms:`By using {name} you agree to these Terms & Conditions.
+
+1. Service
+{name} provides support and assistance services for Free Fire users. The description and price of each service are shown on its page.
+
+2. Your responsibilities
+- Give correct information (UID, name, reason). We are not responsible for problems caused by wrong details.
+- Follow the rules of the game publisher. You use the service at your own responsibility.
+- Do not use fake UTR numbers or try to misuse the payment system. Such orders will be cancelled and we may refuse service.
+
+3. Payments
+All prices are in Indian Rupees (INR) and are paid by UPI. A payment is confirmed only after it is verified using the order ID and UTR. Please pay the exact amount shown within the time limit.
+
+4. No guarantee
+Some results depend on third parties, including the game publisher. We do not promise any particular outcome or timeline unless it is clearly written on the service page.
+
+5. Limitation of liability
+To the extent allowed by law, {name} is not liable for indirect losses, loss of game data or account actions taken by third parties.
+
+6. Changes
+We may update prices, services and these terms at any time. The latest version on this page applies.
+
+7. Contact
+{contact}`,
+refund:`We want you to be fully satisfied. This policy explains when a refund is possible.
+
+Eligibility
+- Your payment was verified but we could not start or deliver the service.
+- You paid twice for the same order.
+- You paid an amount that does not match your order because of a technical error.
+
+Not eligible
+- The service has already been delivered or started.
+- Wrong UID, name or details were entered by you.
+- Results that depend on third parties (for example the game publisher's decision), when the service itself was carried out as described.
+
+How to request
+Contact us within 24 hours of payment with your Order ID, UTR and a short description of the problem.
+
+Processing
+Approved refunds are sent to the original UPI account, usually within 5 to 7 working days. If you cancel before the service starts, tell us as soon as possible and we will cancel the order.
+
+Contact
+{contact}`,
+disclaimer:`{name} is an independent website and is not affiliated with, endorsed by or sponsored by Garena, Free Fire or any other game publisher. All game names, logos and trademarks belong to their respective owners and are used only to describe the support we offer.
+
+Some parts of the service rely on third parties, such as UPI apps, banks, hosting and the game itself. We are not responsible for delays or failures on their side.
+
+Information on this website is provided for support purposes only. Results are not guaranteed and may depend on factors outside our control. You use the website and its services at your own risk.
+
+Questions? {contact}`
+};
+const pageText = k => {
+  const c = cfg(), o = String((DATA.pages && DATA.pages[k]) || '').trim();
+  const contact = [c.email && 'Email: ' + c.email, c.wa && 'WhatsApp: +' + String(c.wa).replace(/\D/g, '')].filter(Boolean).join('\n') || 'Contact details will be added soon.';
+  return (o || LEGAL[k]).replace(/\{name\}/g, () => c.name).replace(/\{owner\}/g, () => c.owner || c.name).replace(/\{contact\}/g, () => contact);
+};
+const foot = () => `<div class="foot"><a href="#/">Home</a>${PAGES.map(p => `<a href="#/page/${p[0]}">${p[1]}</a>`).join('')}</div>`;
+function pageView(){
+  const p = PAGES.find(x => x[0] === pageKey), c = cfg();
+  $('#bt').textContent = c.name; $('#bar').hidden = true;
+  if(!p){ location.hash = '#/'; return; }
+  document.title = p[1] + ' - ' + c.name;
+  let h = `<div class="crumbs"><button data-go="">Home</button> › <span>${esc(p[1])}</span></div><h1>${esc(p[1])}</h1><div class="card"><p class="dt">${esc(pageText(p[0]))}</p>`;
+  if(p[0] === 'contact'){
+    if(c.email) h += `<a class="btn" href="mailto:${esc(c.email)}">Email us</a>`;
+    if(c.wa) h += `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(String(c.wa).replace(/\D/g, ''))}">WhatsApp support</a>`;
+  }
+  app.innerHTML = h + '</div>' + foot(); window.scrollTo(0, 0);
+}
 const vid = u => `<div class="vid"><video src="${esc(u)}" autoplay muted loop playsinline controls></video></div>`;
 const dt = n => n.desc ? `<p class="dt">${esc(n.desc)}</p>` : '';
 const pv = n => n.html ? `<iframe class="pv" sandbox="allow-scripts" loading="lazy" srcdoc="${esc(n.html)}" style="height:${Number(n.ph) || 360}px"></iframe>` : '';
@@ -186,6 +304,7 @@ const stockBar = n => (n.stock !== '' && n.stock != null && Number(n.stock) >= 0
 function render(){
   stopPay(); applyCfg(); document.body.classList.toggle('adm', admin);
   if(payId){ $('#bar').hidden = true; $('#bt').textContent = cfg().name; return payView(payId); }
+  if(pageKey !== null) return pageView();
   const chain = walk(path), n = chain[chain.length - 1] || null, c = cfg();
   if(path.length && chain.length !== path.length){ path = chain.map(x => x.id); }
   $('#bt').innerHTML = esc(c.name) + (admin ? '<span class="badge">ADMIN</span>' : '');
@@ -193,6 +312,8 @@ function render(){
   if(admin) bar.firstElementChild.innerHTML = '<button class="btn ghost" id="b-view">View site</button><button class="btn" id="b-save">Save changes</button>';
   let h = `<div class="crumbs"><button data-go="">Home</button>${chain.map((x, i) => ` › <button data-go="${esc(chain.slice(0, i + 1).map(y => y.id).join('/'))}">${esc(x.title)}</button>`).join('')}</div>`;
   h += `<h1>${esc(n ? n.title : c.tagline)}</h1>`;
+  if(!n && c.banner) h += `<img class="bn" src="${esc(c.banner)}" alt="" onerror="this.remove()">`;
+  if(!n && c.intro) h += `<p class="dt" style="margin-bottom:14px">${esc(c.intro)}</p>`;
   if(!n && c.notice) h += `<div class="card note">${esc(c.notice)}</div>`;
   if(admin && !n) h += siteCard();
   if(admin && n) h += editCard(n);
@@ -206,6 +327,7 @@ function render(){
     h += `<div class="grid" id="gb">${gridHTML(list)}</div>`;
   }
   if(admin) h += '<p class="msg" id="msg" style="margin-top:14px"></p>';
+  else h += foot();
   app.innerHTML = h;
   const key = path.join('/') + '|' + admin; if(key !== lastKey){ window.scrollTo(0, 0); lastKey = key; }
 }
@@ -268,7 +390,9 @@ function editCard(n){
 function siteCard(){
   const c = cfg();
   return `<div class="card"><b>Site settings</b><div class="f"><label>Theme (live preview)</label><div class="chips">${THEMES.map(t => `<button class="chip ${c.theme === t[0] ? 'on' : ''}" data-th="${t[0]}">${t[1]}</button>`).join('')}</div></div>
-  ${[['name', 'Site name'], ['tagline', 'Home heading'], ['wa', 'WhatsApp number (country code ke saath)'], ['proof', 'Proof channel URL'], ['notice', 'Notice / announcement']].map(([k, l]) => `<div class="f"><label>${l}</label><input data-c="${k}" value="${esc(c[k])}"></div>`).join('')}</div>`;
+  ${[['name', 'Site name'], ['tagline', 'Home heading'], ['wa', 'WhatsApp number (country code ke saath)'], ['proof', 'Proof channel URL'], ['notice', 'Notice / announcement'], ['intro', 'Home intro text (brand introduction)'], ['banner', 'Home banner image URL'], ['owner', 'Owner / operator name (About page)'], ['email', 'Support email (Contact page)']].map(([k, l]) => `<div class="f"><label>${l}</label><input data-c="${k}" value="${esc(c[k])}"></div>`).join('')}
+  <b>Legal pages</b><p class="note">Khaali chhodoge to default text dikhega. Text me {name}, {owner}, {contact} likh sakte ho, wo apne aap bhar jaate hain.</p>
+  ${PAGES.map(p => `<div class="f"><label>${p[1]}</label><textarea data-pg="${p[0]}" placeholder="Default text use hoga">${esc((DATA.pages || {})[p[0]] || '')}</textarea></div>`).join('')}</div>`;
 }
 
 /* ---------- events ---------- */
@@ -303,6 +427,7 @@ document.addEventListener('input', e => {
   if(t.id === 'q'){ qstr = t.value; const g = $('#gb'); if(g) g.innerHTML = gridHTML(kids(cur())); return; }
   if(!admin || !DATA) return;
   if(t.dataset.c){ cfg()[t.dataset.c] = t.value; dirty = true; return; }
+  if(t.dataset.pg){ (DATA.pages = DATA.pages || {})[t.dataset.pg] = t.value; dirty = true; return; }
   const n = cur(); if(!n) return;
   if(t.dataset.f === 'html' || t.dataset.f === 'ph'){ n[t.dataset.f] = t.value; const a = $('#ap'); if(a){ a.srcdoc = n.html || ''; a.style.height = (Number(n.ph) || 360) + 'px'; a.style.display = n.html ? 'block' : 'none'; } dirty = true; return; }
   if(t.dataset.f === 'features'){ n.features = t.value.split('\n'); dirty = true; return; }
